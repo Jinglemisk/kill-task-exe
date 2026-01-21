@@ -20,6 +20,8 @@ el projecto/
 ├── README.md                    # Project guidelines & Claude capabilities
 ├── ROADMAP.md                   # Development phases & task tracking
 ├── architecture.md              # This file - project structure
+├── phase3.md                    # Phase 3 tracking and chunk list
+├── learning.md                  # Unity learning log
 │
 ├── Assets/
 │   ├── Animations/
@@ -48,9 +50,15 @@ el projecto/
 │   │   └── technician-getting-hit.fbm/
 │   │
 │   ├── Scenes/
+│   │   ├── boomer.unity          # Main game scene
+│   │   ├── walking-prototype.unity # Prototype scene
 │   │   └── SampleScene.unity
 │   │
 │   ├── Scripts/
+│   │   ├── Combat/
+│   │   │   ├── IDamageable.cs
+│   │   │   ├── Health.cs
+│   │   │   └── TargetDummy.cs
 │   │   ├── Player/
 │   │   │   ├── PlayerController.cs
 │   │   │   └── PlayerStats.cs
@@ -63,6 +71,11 @@ el projecto/
 │   │   └── RandomWalkTest.cs
 │   │
 │   ├── Screenshots/
+│   ├── Prefabs/
+│   │   ├── Player.prefab
+│   │   ├── Ranged Weapon.prefab
+│   │   ├── TargetDummy.prefab
+│   │   └── enemy.prefab
 │   │
 │   ├── Settings/
 │   │   └── Scenes/
@@ -73,10 +86,8 @@ el projecto/
 │   ├── Kevin Iglesias/          # Third-party asset pack
 │   │   └── Human Animations/    # Animation library
 │   │
-│   ├── boomer.unity             # Main game scene
 │   ├── InputSystem_Actions.cs
 │   ├── InputSystem_Actions.inputactions
-│   ├── walking-prototype.unity  # Prototype scene
 │   └── Animation Controller.controller
 │
 ├── Packages/
@@ -94,11 +105,13 @@ el projecto/
 | Directory | Purpose |
 |-----------|---------|
 | `Assets/Scripts/` | Game logic scripts |
+| `Assets/Scripts/Combat/` | Combat interfaces and test targets |
 | `Assets/Editor/` | Editor-only utilities (not included in builds) |
 | `Assets/Scenes/` | Unity scene files |
 | `Assets/Materials/` | Material assets |
 | `Assets/Models/` | 3D model files and textures |
 | `Assets/Animations/` | Animator controllers |
+| `Assets/Prefabs/` | Reusable prefab assets |
 | `Assets/Kevin Iglesias/` | Third-party Human Animations pack |
 
 ---
@@ -107,16 +120,24 @@ el projecto/
 
 | File | Purpose |
 |------|---------|
-| `boomer.unity` | Main game scene |
+| `Assets/Scenes/boomer.unity` | Main game scene |
+| `learning.md` | Unity learning log |
 | `InputSystem_Actions.inputactions` | Player input bindings |
 | `Scripts/Player/PlayerController.cs` | Player movement + mouse look |
-| `Scripts/Player/PlayerStats.cs` | Player vitals + ammo + i-frames |
+| `Scripts/Player/PlayerStats.cs` | Player vitals + ammo (health handled by `Health`) |
+| `Scripts/Combat/IDamageable.cs` | Damageable interface for combat targets |
+| `Scripts/Combat/Health.cs` | Reusable health and damage handling |
+| `Scripts/Combat/TargetDummy.cs` | Simple damageable test target |
 | `Scripts/Weapons/WeaponController.cs` | Input-driven weapon handling and equip logic |
 | `Scripts/Weapons/RangedWeapon.cs` | Hitscan ranged weapon behavior |
 | `Scripts/Weapons/MeleeWeapon.cs` | Melee weapon placeholder |
-| `walking-prototype.unity` | Animation/movement testing; basic HUD placeholder (portrait/stats/weapon only) |
+| `Assets/Scenes/walking-prototype.unity` | Animation/movement testing; basic HUD placeholder (portrait/stats/weapon only) |
 | `Scripts/LoopAnimation.cs` | Animation looping logic |
 | `Scripts/RandomWalkTest.cs` | Random walk behavior testing |
+| `Assets/Prefabs/Player.prefab` | Player prefab (core components + child hierarchy) |
+| `Assets/Prefabs/Ranged Weapon.prefab` | Ranged weapon prefab |
+| `Assets/Prefabs/TargetDummy.prefab` | Damageable target prefab |
+| `Assets/Prefabs/enemy.prefab` | Enemy prefab based on Technician-X model |
 
 ---
 

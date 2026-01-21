@@ -1,34 +1,30 @@
 using System;
 using UnityEngine;
 
+[RequireComponent(typeof(Health))]
 public class PlayerStats : MonoBehaviour
 {
     [Header("Vitals")]
-    [SerializeField] int _maxHealth = 100;
     [SerializeField] int _maxWill = 100;
     [SerializeField] int _maxSanity = 100;
 
     [Header("Ammo")]
     [SerializeField] int _maxAmmo = 60;
 
-    [Header("Damage")]
-    [SerializeField] float _invincibilityDuration = 0.5f;
-
-    int _health;
+    Health _health;
     int _will;
     int _sanity;
     int _ammo;
-    float _lastDamageTime = -999f;
 
-    public int Health => _health;
-    public int MaxHealth => _maxHealth;
+    public int Health => _health != null ? _health.Current : 0;
+    public int MaxHealth => _health != null ? _health.Max : 0;
     public int Will => _will;
     public int MaxWill => _maxWill;
     public int Sanity => _sanity;
     public int MaxSanity => _maxSanity;
     public int Ammo => _ammo;
     public int MaxAmmo => _maxAmmo;
-    public bool IsAlive => _health > 0;
+    public bool IsAlive => _health != null && _health.IsAlive;
 
     public event Action<int, int> OnHealthChanged;
     public event Action<int, int> OnWillChanged;
@@ -38,35 +34,42 @@ public class PlayerStats : MonoBehaviour
 
     void Awake()
     {
-        _health = _maxHealth;
+        _health = GetComponent<Health>();
+        if (_health != null)
+        {
+            _health.OnHealthChanged += HandleHealthChanged;
+            _health.OnDied += HandleDied;
+            HandleHealthChanged(_health.Current, _health.Max);
+        }
+
         _will = _maxWill;
         _sanity = _maxSanity;
         _ammo = _maxAmmo;
     }
 
+    void OnDestroy()
+    {
+        if (_health == null)
+            return;
+
+        _health.OnHealthChanged -= HandleHealthChanged;
+        _health.OnDied -= HandleDied;
+    }
+
     public void TakeDamage(int amount)
     {
-        if (amount <= 0 || !IsAlive)
+        if (_health == null)
             return;
 
-        if (Time.time - _lastDamageTime < _invincibilityDuration)
-            return;
-
-        _lastDamageTime = Time.time;
-        _health = Mathf.Clamp(_health - amount, 0, _maxHealth);
-        OnHealthChanged?.Invoke(_health, _maxHealth);
-
-        if (_health == 0)
-            OnDied?.Invoke();
+        _health.TakeDamage(amount);
     }
 
     public void RestoreHealth(int amount)
     {
-        if (amount <= 0 || !IsAlive)
+        if (_health == null)
             return;
 
-        _health = Mathf.Clamp(_health + amount, 0, _maxHealth);
-        OnHealthChanged?.Invoke(_health, _maxHealth);
+        _health.Restore(amount);
     }
 
     public void AddWill(int amount)
@@ -107,5 +110,15 @@ public class PlayerStats : MonoBehaviour
 
         _ammo = Mathf.Clamp(_ammo + amount, 0, _maxAmmo);
         OnAmmoChanged?.Invoke(_ammo, _maxAmmo);
+    }
+
+    void HandleHealthChanged(int current, int max)
+    {
+        OnHealthChanged?.Invoke(current, max);
+    }
+
+    void HandleDied()
+    {
+        OnDied?.Invoke();
     }
 }

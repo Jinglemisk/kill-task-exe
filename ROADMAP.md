@@ -40,7 +40,7 @@
 ## Phase 1: Core Foundation
 
 ### 1.1 Project Setup
-- [x] Confirm main Arena scene is `Assets/boomer.unity`
+- [x] Confirm main Arena scene is `Assets/Scenes/boomer.unity`
 - [x] Verify Input System package is installed and Active Input Handling is set
 - [x] Ensure basic lighting exists in the `boomer` scene (directional light)
 
@@ -82,14 +82,20 @@
 - [ ] Defer muzzle flash and audio to later phase
 
 ### 2.2 Damage System
-- [ ] `IDamageable` interface with `TakeDamage(int amount)` only
-- [ ] Player implements IDamageable
+- [x] `IDamageable` interface with `TakeDamage(int amount)` only
+- [x] Player implements IDamageable
 - [ ] Enemy implements IDamageable
-- [ ] Hit detection via raycast (Enemy-only)
-- [ ] No locational damage/weak spots yet
+- [x] Hit detection via raycast (Enemy-only)
+- [x] No locational damage/weak spots yet
 
 ### 2.3 Testing
-- [ ] Create a TargetDummy that implements `IDamageable` for weapon testing
+- [x] Create a TargetDummy that implements `IDamageable` for weapon testing
+
+### 2.4 Phase 2 Wrapup (Scalability/Organization)
+- [x] Normalize scenes into `Assets/Scenes/`
+- [x] Create prefabs for Player, RangedWeapon, and TargetDummy
+- [x] Extract reusable `Health` component and wire Player/TargetDummy (Enemy later)
+- [x] Add `OnValidate` auto-setup to RangedWeapon (fire point + Enemy mask)
 
 ---
 
@@ -162,7 +168,7 @@
 └────────┴───────────────────────┴────────────┘
 ```
 
-- [x] Placeholder HUD layout built in `Assets/walking-prototype.unity` (static portrait/stats/weapon only; no crosshair, no data wiring yet)
+- [x] Placeholder HUD layout built in `Assets/Scenes/walking-prototype.unity` (static portrait/stats/weapon only; no crosshair, no data wiring yet)
 
 ### 5.2 UI Elements
 - [ ] Crosshair/reticle (center screen, simple sprite or UI image)
@@ -204,6 +210,14 @@
 - [ ] Game Over screen on player death
 - [ ] Show final stats (wave reached, total kills)
 - [ ] Restart button → reload scene
+
+### 6.4 Final Cleanup
+- [ ] Remove debug inputs/logs and debug fire rays once gameplay is stable
+
+---
+
+## Post-Prototype Backlog
+- [ ] Add assembly definitions (Runtime/Editor) for compile isolation
 - [ ] Quit button → quit application (or main menu if exists)
 
 ---

@@ -96,10 +96,10 @@ CONTEXT: [What you were doing]
 
 ## Current Status Notes
 
-- Basic HUD placeholder exists in `Assets/walking-prototype.unity` (portrait, stats text, weapon image only); no crosshair yet and no gameplay wiring.
+- Basic HUD placeholder exists in `Assets/Scenes/walking-prototype.unity` (portrait, stats text, weapon image only); no crosshair yet and no gameplay wiring.
 - Phase 2 combat decisions: hitscan full-auto (0.3s), 10m effective range, cosmetic camera kick, movement-based accuracy penalty, Enemy-only hits.
-- Phase 2 scope: infinite ammo/no reload for now, use `InputSystem_Actions.inputactions`, primary scene is `Assets/boomer.unity`, add a TargetDummy for testing.
-- Phase 2 progress: weapon framework + input plumbing (Chunk 2A); hitscan firing loop + rate/range (Chunk 2B); movement spread + camera kick (Chunk 2C).
+- Phase 2 scope: infinite ammo/no reload for now, use `InputSystem_Actions.inputactions`, primary scene is `Assets/Scenes/boomer.unity`, add a TargetDummy for testing.
+- Phase 2 progress: weapon framework + input plumbing (Chunk 2A); hitscan firing loop + rate/range (Chunk 2B); movement spread + camera kick (Chunk 2C); damage + TargetDummy test (Chunk 2D).
 
 ---
 

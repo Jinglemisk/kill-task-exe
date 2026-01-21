@@ -5,6 +5,7 @@ public class RangedWeapon : WeaponBase
     [Header("Ranged")]
     [SerializeField] Transform _firePoint;
     [SerializeField] LayerMask _hitMask;
+    [SerializeField] int _damage = 10;
     [SerializeField] bool _drawDebugRay = true;
     [SerializeField] float _debugRayDuration = 0.1f;
     [SerializeField] Color _debugRayColor = Color.red;
@@ -78,7 +79,12 @@ public class RangedWeapon : WeaponBase
         Vector3 origin = _firePoint.position;
         Vector3 direction = GetSpreadDirection(_firePoint.forward);
 
-        Physics.Raycast(origin, direction, out RaycastHit hit, EffectiveRange, _hitMask, QueryTriggerInteraction.Ignore);
+        if (Physics.Raycast(origin, direction, out RaycastHit hit, EffectiveRange, _hitMask, QueryTriggerInteraction.Ignore))
+        {
+            IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
+            if (damageable != null)
+                damageable.TakeDamage(_damage);
+        }
 
         if (_drawDebugRay)
             Debug.DrawRay(origin, direction * EffectiveRange, _debugRayColor, _debugRayDuration);
@@ -126,6 +132,27 @@ public class RangedWeapon : WeaponBase
             return;
 
         _currentKick = Mathf.Min(_currentKick + _kickDistance, _kickMaxAccumulation);
+    }
+
+    void OnValidate()
+    {
+        if (_hitMask == 0)
+            _hitMask = LayerMask.GetMask("Enemy");
+
+        if (_firePoint == null)
+        {
+            Camera cam = GetComponentInChildren<Camera>();
+            if (cam == null)
+                cam = Camera.main;
+            if (cam != null)
+                _firePoint = cam.transform;
+        }
+
+        if (_kickTransform == null)
+            _kickTransform = _firePoint;
+
+        if (_kickTransform != null)
+            _kickBaseLocalPos = _kickTransform.localPosition;
     }
 
     void OnDrawGizmos()

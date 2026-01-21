@@ -26,7 +26,7 @@
 
 ## Input and Scene
 - Use Input System bindings from `InputSystem_Actions.inputactions`.
-- Primary scene for gameplay work is `Assets/boomer.unity`.
+- Primary scene for gameplay work is `Assets/Scenes/boomer.unity`.
 
 ## Testing and Debug
 - Create a simple TargetDummy that implements `IDamageable` for weapon testing.
