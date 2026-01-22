@@ -13,6 +13,8 @@
 - Player vitals management (health, will, sanity, ammo) with events.
 - Debugging in Play Mode using Console logs and gizmo rays.
 - Basic HUD placeholder layout in a prototype scene.
+- NavMeshAgent vs root motion: AI movement is driven by NavMeshAgent with in-place clips; root motion moves the transform from animation and can fight NavMeshAgent.
+- Prefab unpacking: a packed (nested) prefab keeps a live link to its source prefab; unpacking breaks that link so the objects become regular children you can edit/reparent directly.
 
 ## Blender and Asset Workflow
 - importing and exporting assets to blender, fixing creasing and texture cropping issues by adjusting weights via brush in blender.

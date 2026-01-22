@@ -119,6 +119,7 @@ public class PlayerStats : MonoBehaviour
 
     void HandleDied()
     {
+        Debug.Log("Player died (Health reached 0).");
         OnDied?.Invoke();
     }
 }

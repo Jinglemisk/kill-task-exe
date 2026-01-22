@@ -6,10 +6,10 @@
 - Collision: solid enemy vs player (no passthrough).
 - AI states: Idle (player out of aggro range) and Chase (player in aggro range); no roam.
 - Attack: melee, `Physics.OverlapSphere` for hit detection.
-- Animations: use RPG pack in `Assets/DoubleL/` (attack + hit); no death clip yet.
+- Animations: use Blink PunchLeft/PunchRight for attacks, Blink Death, and DoubleL `Hit_F_1_InPlace` for hit.
 - NavMesh: add `NavMeshSurface` and bake now; re-bake after map changes.
 - Spawning: one enemy at a time; spawn 1s after scene start, respawn 3s after death.
-- Spawn area: 75% of arena floor radius; min distance from player = 10m.
+- Spawn area: `Arena/ArenaFloor` bounds (MeshRenderer/MeshCollider), 75% radius; min distance from player = 10m.
 
 ## Placeholder Values (can tune later)
 - Aggro range: 8m
@@ -21,42 +21,46 @@
 ## Chunks and Subphases
 
 ### 3A - Enemy Core + Damage (Scripts)
-- [ ] `Enemy.cs`: implements `IDamageable`, uses `Health`, owns stats, state machine (Idle/Chase/Attack).
-- [ ] Hook `Health` events to trigger flinch and death flow.
-- [ ] Add `NavMeshAgent` handling (speed, stopping distance).
-- [ ] Add aggro check vs player (8m) and state transitions.
-- [ ] Add melee attack using `Physics.OverlapSphere` + cooldown.
-- [ ] Damage player via `IDamageable.TakeDamage(int amount)`.
+- [x] `Enemy.cs`: implements `IDamageable`, uses `Health`, owns stats, state machine (Idle/Chase/Attack).
+- [x] Hook `Health` events to trigger flinch and death flow.
+- [x] Add `NavMeshAgent` handling (speed, stopping distance).
+- [x] Add aggro check vs player (8m) and state transitions.
+- [x] Add melee attack using `Physics.OverlapSphere` + cooldown.
+- [x] Damage player via `IDamageable.TakeDamage(int amount)`.
 
 ### 3B - Enemy Prefab Wiring
 - [ ] Remove `RandomWalkTest` component from `Assets/Prefabs/enemy.prefab` (do not delete script).
-- [ ] Add `Enemy`, `Health`, `NavMeshAgent`, and a collider (capsule).
+- [x] Add `Enemy`, `Health`, `NavMeshAgent`, and a collider (capsule).
 - [ ] Ensure Enemy layer is assigned and collides with Player.
 
 ### 3C - Animations (Animator)
-- [ ] Create/extend Animator Controller for enemy (Idle/Walk/Attack/Hit/Death).
-- [ ] Wire attack and hit clips from `Assets/DoubleL/Enemy Attack/` and `Assets/DoubleL/Hit/`.
-- [ ] Add animation parameters (e.g., `IsMoving`, `Attack`, `Hit`, `Die`).
-- [ ] Trigger flinch animation on damage; trigger death flow at 0 HP.
+- [x] Create/extend Animator Controller for enemy (Idle/Walk/Attack/Hit/Death).
+- [x] Replace walk-in-place idle with a real idle clip (check Blink/DoubleL/Kevin Iglesias).
+- [x] Wire PunchLeft/PunchRight attacks from `Assets/Blink/Art/Animations/Animations_Starter_Pack/Combat/PunchLeft.fbx` and `PunchRight.fbx`.
+- [x] Wire hit clip from `Assets/DoubleL/Hit/Hit_F_1_InPlace.fbx`.
+- [x] Wire death clip from `Assets/Blink/Art/Animations/Animations_Starter_Pack/Combat/Death.fbx`.
+- [x] Add animation parameters (e.g., `IsMoving`, `Attack`, `Hit`, `Die`).
+- [x] Randomize between two attack animations for variety.
+- [x] Trigger flinch animation on damage; trigger death flow at 0 HP.
 
 ### 3D - NavMesh Setup
-- [ ] Add `NavMeshSurface` (collects Environment layer).
-- [ ] Bake NavMesh in `Assets/Scenes/boomer.unity`.
-- [ ] Validate navigation around arena + platforms.
+- [x] Add `NavMeshSurface` (collects Environment layer).
+- [x] Bake NavMesh in `Assets/Scenes/boomer.unity`.
+- [x] Validate navigation around arena + platforms.
 
 ### 3E - Spawn System
-- [ ] `EnemySpawner.cs`: spawn 1 enemy after 1s; respawn after 3s on death.
-- [ ] Compute spawn radius from arena floor (75% of radius).
-- [ ] Enforce min distance from player (10m).
-- [ ] Clamp spawn points to NavMesh (sample position).
+- [x] `EnemySpawner.cs`: spawn 1 enemy after 1s; respawn after 3s on death.
+- [x] Compute spawn radius from arena floor (75% of radius).
+- [x] Enforce min distance from player (10m).
+- [x] Clamp spawn points to NavMesh (sample position).
 
 ### 3F - Test + Tuning
-- [ ] Verify enemy idles outside aggro range, chases at 8m, attacks at melee range.
-- [ ] Verify hits reduce player health and flinch triggers.
-- [ ] Verify death anim + 10s linger + sink/despawn.
-- [ ] Verify respawn cadence and spawn position constraints.
+- [x] Verify enemy idles outside aggro range, chases at 8m, attacks at melee range.
+- [x] Verify hits reduce player health.
+- [x] Verify flinch triggers on hit.
+- [x] Verify death anim + 10s linger + sink/despawn.
+- [x] Verify respawn cadence and spawn position constraints.
+
 
 ## Open Questions / TBD
-- Death animation clip selection (none found in `Assets/DoubleL` yet).
-- Which specific attack/hit clips to standardize on for enemy?
-- Arena floor object name/reference for spawn radius calculation.
+- None.
