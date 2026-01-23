@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/walking-prototype.unity
     guid: 4f213019931c74cd394e55b57b9b9f9a
   - enabled: 1
-    path: Assets/Scenes/boomer.unity
+    path: Assets/Scenes/boomer-copy.unity
     guid: a536ff2c0c3dc4f538bf7f53a2d808d0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
