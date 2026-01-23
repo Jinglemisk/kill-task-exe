@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
-  {
+{
       [Header("Movement")]
       [SerializeField] float _moveSpeed = 6f;
       [SerializeField] float _jumpHeight = 1.6f;
@@ -11,10 +11,17 @@ public class PlayerController : MonoBehaviour
       [SerializeField] float _lookSensitivity = 0.1f;
       [SerializeField] Transform _cameraPivot;
 
+      [Header("Camera Tilt")]
+      [SerializeField] float _tiltRollAngle = 3f;      // Max roll angle for left/right strafe
+      [SerializeField] float _tiltPitchAngle = 2f;     // Max pitch offset for forward/backward
+      [SerializeField] float _tiltSpeed = 8f;          // How fast tilt responds to movement
+
       CharacterController _controller;
       InputSystem_Actions _input;
       float _yVelocity;
       float _pitch;
+      float _currentRoll;       // Current roll tilt (left/right)
+      float _currentTiltPitch;  // Current pitch offset (forward/backward)
 
       public InputSystem_Actions InputActions => _input;
 
@@ -48,9 +55,22 @@ public class PlayerController : MonoBehaviour
 
           _controller.Move((moveWorld * _moveSpeed + Vector3.up * _yVelocity) * Time.deltaTime);
 
+          // Mouse look
           Vector2 look = _input.Player.Look.ReadValue<Vector2>() * _lookSensitivity;
           transform.Rotate(Vector3.up, look.x);
           _pitch = Mathf.Clamp(_pitch - look.y, -90f, 90f);
-          _cameraPivot.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
+
+          // Camera tilt based on movement direction
+          // Roll: strafe right = tilt right (negative Z), strafe left = tilt left (positive Z)
+          // Pitch offset: forward = tilt down (positive), backward = tilt up (negative)
+          float targetRoll = -move.x * _tiltRollAngle;
+          float targetPitch = move.y * _tiltPitchAngle;
+
+          // Smooth interpolation for natural feel
+          _currentRoll = Mathf.Lerp(_currentRoll, targetRoll, _tiltSpeed * Time.deltaTime);
+          _currentTiltPitch = Mathf.Lerp(_currentTiltPitch, targetPitch, _tiltSpeed * Time.deltaTime);
+
+          // Apply combined rotation: base pitch + tilt offset, no yaw, roll for strafe
+          _cameraPivot.localRotation = Quaternion.Euler(_pitch + _currentTiltPitch, 0f, _currentRoll);
       }
-  }
+}

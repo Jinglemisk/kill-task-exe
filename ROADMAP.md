@@ -218,6 +218,8 @@
 
 ## Post-Prototype Backlog
 - [ ] Add assembly definitions (Runtime/Editor) for compile isolation
+- [ ] Enemy melee refactor: trigger hitbox enabled by animation events (per-clip timing)
+- [ ] Enemy attack polish: face player briefly + short windup before applying damage
 - [ ] Quit button → quit application (or main menu if exists)
 
 ---
@@ -233,6 +235,7 @@
 - [ ] Ambient/background music
 
 ### 7.2 Juice
+- [x] Camera tilt on movement (roll for strafe, pitch for forward/back)
 - [ ] Hit markers (crosshair flash on hit)
 - [ ] Damage vignette (red screen edge when hit)
 - [ ] Enemy stagger on hit
@@ -255,7 +258,7 @@
 | 4. Waves | Manager, Spawning | 10 items |
 | 5. UI | HUD elements, Scripts | 13 items |
 | 6. Game Flow | Manager, Pause, Death | 13 items |
-| 7. Polish | Audio, Juice, Menu | 13 items |
+| 7. Polish | Audio, Juice, Menu | 14 items |
 | **Total** | | **96 items** |
 
 ---
@@ -302,4 +305,4 @@
 
 ---
 
-*Last updated: 2026-01-20*
+*Last updated: 2026-01-21*

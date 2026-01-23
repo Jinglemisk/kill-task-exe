@@ -34,6 +34,7 @@ el projecto/
 │   │   ├── SetupAnimation.cs
 │   │   ├── SetupTechnician.cs
 │   │   └── TechnicianSetup.cs
+│   │   └── SetupEnemyAnimatorController.cs
 │   │
 │   ├── Materials/
 │   │   ├── BlueMat.mat
@@ -59,8 +60,12 @@ el projecto/
 │   │   │   ├── IDamageable.cs
 │   │   │   ├── Health.cs
 │   │   │   └── TargetDummy.cs
+│   │   ├── Enemies/
+│   │   │   ├── Enemy.cs
+│   │   │   └── EnemySpawner.cs
 │   │   ├── Player/
 │   │   │   ├── PlayerController.cs
+│   │   │   ├── PlayerSpawnPoint.cs
 │   │   │   └── PlayerStats.cs
 │   │   ├── Weapons/
 │   │   │   ├── MeleeWeapon.cs
@@ -123,11 +128,14 @@ el projecto/
 | `Assets/Scenes/boomer.unity` | Main game scene |
 | `learning.md` | Unity learning log |
 | `InputSystem_Actions.inputactions` | Player input bindings |
-| `Scripts/Player/PlayerController.cs` | Player movement + mouse look |
+| `Scripts/Player/PlayerController.cs` | Player movement + mouse look + camera tilt |
+| `Scripts/Player/PlayerSpawnPoint.cs` | Teleports Player to a spawn point on scene start |
 | `Scripts/Player/PlayerStats.cs` | Player vitals + ammo (health handled by `Health`) |
 | `Scripts/Combat/IDamageable.cs` | Damageable interface for combat targets |
 | `Scripts/Combat/Health.cs` | Reusable health and damage handling |
 | `Scripts/Combat/TargetDummy.cs` | Simple damageable test target |
+| `Scripts/Enemies/Enemy.cs` | Enemy AI, damage handling, and animation triggers |
+| `Scripts/Enemies/EnemySpawner.cs` | Spawns one enemy on a timer within arena bounds |
 | `Scripts/Weapons/WeaponController.cs` | Input-driven weapon handling and equip logic |
 | `Scripts/Weapons/RangedWeapon.cs` | Hitscan ranged weapon behavior |
 | `Scripts/Weapons/MeleeWeapon.cs` | Melee weapon placeholder |
@@ -141,4 +149,4 @@ el projecto/
 
 ---
 
-*Last updated: 2026-01-20*
+*Last updated: 2026-01-21*
