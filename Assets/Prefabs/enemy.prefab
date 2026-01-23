@@ -169,7 +169,7 @@ NavMeshAgent:
   m_AutoBraking: 1
   m_AutoRepath: 1
   m_Height: 2
-  m_BaseOffset: 1
+  m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!114 &-4462286143036780014
@@ -192,6 +192,7 @@ MonoBehaviour:
   _repathInterval: 0.25
   _attackCooldown: 1
   _attackDamageDelay: 0.4
+  _attackFaceDuration: 0.08
   _attackRecoverTime: 0.2
   _attackMask:
     serializedVersion: 2
