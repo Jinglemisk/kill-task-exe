@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum WeaponCategory
@@ -21,8 +22,15 @@ public abstract class WeaponBase : MonoBehaviour
 
     public abstract WeaponCategory Category { get; }
 
+    public event Action Fired;
+
     public virtual void OnEquip() {}
     public virtual void OnUnequip() {}
     public virtual void OnTriggerHeld() {}
     public virtual void OnTriggerReleased() {}
+
+    protected void RaiseFired()
+    {
+        Fired?.Invoke();
+    }
 }

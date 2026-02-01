@@ -59,9 +59,8 @@
 - [x] Assign Player layer to player GameObject
 
 ### 1.4 Player Stats System
-- [x] `PlayerStats.cs` - manages health, will, sanity, ammo
+- [x] `PlayerStats.cs` - manages health, sanity, ammo
 - [x] Health: take damage → die at 0
-- [x] Will: (TBD - placeholder display for now)
 - [x] Sanity: (TBD - placeholder display for now)
 - [x] Invincibility frames after taking damage (0.5s cooldown)
 
@@ -131,24 +130,43 @@
 - [ ] Attack cooldown (e.g., 1 second)
 - [ ] Attack animation trigger
 
+### 3.5 Sanity Mechanics (Planned)
+- [ ] Sanity drains while player is looking at enemies (line of sight + view angle).
+- [ ] Sanity increases on enemy kill.
+- [ ] Allow sanity to exceed 100 (cap TBD) to support speed scaling above baseline.
+- [ ] Movement speed modifier: each point above 100 increases speed; each point below 100 decreases speed.
+
 ---
 
-## Phase 4: Wave System
+## Phase 4: Spawn System (Scaling + Visibility)
 
-### 4.1 Wave Manager
-- [ ] `WaveManager.cs` singleton
-- [ ] Track current wave number
-- [ ] Track enemies alive (list or counter)
-- [ ] Spawn X enemies at wave start
-- [ ] Next wave when all enemies dead
-- [ ] Wave start announcement (event for UI)
+### 4.1 Visibility Gate (Main Camera)
+- [x] Frustum check to reject in-view spawn candidates
+- [x] Occlusion raycast vs `Environment` + `Default`
+- [x] Cap spawn attempts to 3 when searching for hidden points
+- [x] Shared `VisibilityChecker` component on Main Camera for reuse
 
-### 4.2 Spawning
-- [ ] Define spawn points (empty GameObjects around arena)
-- [ ] Spawn enemies at random spawn points
-- [ ] Avoid spawning in player's line of sight (optional)
-- [ ] Wave scaling: `baseEnemies + (waveNumber * 2)` or similar
-- [ ] Brief delay between waves (2-3 seconds)
+### 4.2 Scaling & Timing (Kills-Based)
+- [x] Max-alive scales upward via `AnimationCurve`
+- [x] Spawn interval scales downward via `AnimationCurve`
+- [x] Spawn burst size per tick (spawns N while under cap)
+- [x] Initial delay so t=0 starts with zero enemies
+
+### 4.3 Prefab Mix
+- [x] 70% `enemy.prefab`, 30% `large-enemy.prefab`
+
+### 4.4 Events
+- [x] `EnemySpawner` emits `OnEnemySpawned` and `OnAliveCountChanged`
+- [x] `EnemyEventEmitter` on enemy prefabs for global kill/death hooks
+
+### 4.5 Wiring & Tuning
+- [x] Apply new spawner fields in `Assets/Scenes/boomer.unity`
+- [ ] Play-test in `boomer.unity` and adjust curves/intervals if needed
+
+### 4.6 Phase 4.5 (Pre-Production Bridges to Phases 5 & 6)
+- [ ] **Spawner Debug**: optional gizmos for accepted/rejected spawn points + visibility rays
+- [ ] **UI Prep (Phase 5)**: subscribe HUD elements to `OnAliveCountChanged` + `OnEnemyDied`
+- [ ] **Game Flow Prep (Phase 6)**: pause-aware spawner (stop on pause/game over)
 
 ---
 
@@ -163,7 +181,7 @@
 │                                             │
 │                                             │
 ├────────┬───────────────────────┬────────────┤
-│PORTRAIT│  HEALTH | WILL | SAN  │ WEAPON IMG │
+│PORTRAIT│  HEALTH | SANITY | AM │ WEAPON IMG │
 │        │  AMMO | WAVE | KILLS  │            │
 └────────┴───────────────────────┴────────────┘
 ```
@@ -174,30 +192,37 @@
 - [ ] Crosshair/reticle (center screen, simple sprite or UI image)
 - [x] Character portrait (static image, left side, placeholder)
 - [x] Health bar or number display (placeholder number)
-- [x] Will display (number or bar, placeholder number)
 - [x] Sanity display (number or bar, placeholder number)
 - [x] Ammo counter (current / max or just current, placeholder number)
 - [x] Wave counter (placeholder number)
 - [x] Kill counter (placeholder number)
 - [x] Weapon sprite (right side, placeholder image)
+- [x] Weapon viewmodel sprite (idle/fire) hooked to weapon fire events
+- [ ] Enemy count + kills in a small top-right widget (Windows-like box)
+- [ ] Bitmap font applied across HUD/taskbar labels + numbers
 
 ### 5.3 UI Scripts
-- [ ] `HUDController.cs` - updates all UI elements
-- [ ] Subscribe to player stat change events
-- [ ] Subscribe to wave change events
-- [ ] Subscribe to kill events
+- [x] `HUDController.cs` - updates all UI elements (boomer HUD lines)
+- [x] Subscribe to player stat change events
+- [x] Subscribe to alive count events (spawner)
+- [x] Subscribe to kill events (GameManager)
 
 ---
 
 ## Phase 6: Game Flow
 
 ### 6.1 Game Manager
-- [ ] `GameManager.cs` singleton
-- [ ] Game states: Playing, Paused, GameOver
-- [ ] Cursor lock/unlock handling
-- [ ] Time.timeScale for pause
-- [ ] Kill tracking variable (increment on enemy death)
-- [ ] Events: OnGameOver, OnPause, OnResume
+- [x] `GameManager.cs` singleton
+- [x] Game states: Playing, Paused, GameOver
+- [x] Cursor lock/unlock handling
+- [x] Time.timeScale for pause
+- [x] Kill tracking variable (increment on enemy death)
+- [x] Events: OnGameOver, OnPause, OnResume
+
+### 6.2 Game Over Presentation (Windows OS Theme)
+- [x] Blue screen on death (BSOD-style overlay)
+- [ ] Hook death cause into BSOD (e.g., `GameManager.Instance.SetDeathCause("KILLED BY LARGE ENEMY");`)
+- [x] Restart prompt requires typing `yes` + Enter
 
 ### 6.2 Pause Menu
 - [ ] Pause menu UI panel (hidden by default)

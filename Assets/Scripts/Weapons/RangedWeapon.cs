@@ -93,6 +93,7 @@ public class RangedWeapon : WeaponBase
         _lastShotDirection = direction;
         _lastShotTime = Time.time;
         ApplyKick();
+        RaiseFired();
 
         if (_debugFire)
             Debug.Log($"RangedWeapon fired from {origin}");

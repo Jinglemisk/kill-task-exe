@@ -89,7 +89,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 273396055965835138}
@@ -109,6 +109,7 @@ GameObject:
   - component: {fileID: 6873362436437638190}
   - component: {fileID: 5452292582594802521}
   - component: {fileID: -4462286143036780014}
+  - component: {fileID: 8812345678901234567}
   - component: {fileID: -7650890955804294580}
   m_Layer: 7
   m_Name: enemy
@@ -219,7 +220,7 @@ MonoBehaviour:
   _maxHealth: 100
   _invincibilityDuration: 0
   _meleeDamage: 10
-  _aggroRange: 50
+  _aggroRange: 500
   _attackRange: 1.6
   _repathInterval: 0.25
   _attackCooldown: 1
@@ -244,6 +245,18 @@ MonoBehaviour:
   _attackFallbackTrigger: Attack
   _hitTrigger: Hit
   _dieTrigger: Die
+--- !u!114 &8812345678901234567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7793111579253063716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d9efa3d4dd24d96a00f3fd7ac0331e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyEventEmitter
 --- !u!136 &-7650890955804294580
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -263,10 +276,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.53940284
-  m_Height: 4.3679924
+  m_Radius: 0.57593644
+  m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0.039402857, y: 1.9339962, z: 0}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &306795899771385961
 PrefabInstance:
   m_ObjectHideFlags: 0

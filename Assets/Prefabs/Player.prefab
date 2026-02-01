@@ -80,6 +80,9 @@ MonoBehaviour:
   _gravity: -9.81
   _lookSensitivity: 0.1
   _cameraPivot: {fileID: 3184077968925882114}
+  _tiltRollAngle: 3
+  _tiltPitchAngle: 2
+  _tiltSpeed: 8
 --- !u!114 &2419578439503150767
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92,11 +95,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5284b40ba81314506aa00b8d21494872, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  _maxHealth: 100
   _maxWill: 100
   _maxSanity: 100
   _maxAmmo: 60
-  _invincibilityDuration: 0.5
 --- !u!114 &6044947410536289299
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139,6 +140,7 @@ GameObject:
   - component: {fileID: 645938957156301370}
   - component: {fileID: 4649616162569228425}
   - component: {fileID: 7035295329548150583}
+  - component: {fileID: 1234567890123456789}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -170,7 +172,7 @@ Camera:
   m_GameObject: {fileID: 8397500470586845036}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 2
+  m_ClearFlags: 1
   m_BackGroundColor: {r: 0.2, g: 0.3, b: 0.5, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -264,6 +266,19 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1234567890123456789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397500470586845036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6f36da4ff84c14a5dfd252d3dc6364, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _camera: {fileID: 645938957156301370}
 --- !u!1 &8403238649072992715
 GameObject:
   m_ObjectHideFlags: 0

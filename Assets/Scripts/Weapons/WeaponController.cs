@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerController))]
@@ -13,6 +14,7 @@ public class WeaponController : MonoBehaviour
     bool _wasAttackHeld;
 
     public WeaponBase CurrentWeapon => _currentWeapon;
+    public event Action<WeaponBase> OnWeaponEquipped;
 
     void Awake()
     {
@@ -77,5 +79,7 @@ public class WeaponController : MonoBehaviour
 
         if (_currentWeapon != null)
             _currentWeapon.OnEquip();
+
+        OnWeaponEquipped?.Invoke(_currentWeapon);
     }
 }

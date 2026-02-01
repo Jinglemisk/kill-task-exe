@@ -62,7 +62,15 @@ el projecto/
 │   │   │   └── TargetDummy.cs
 │   │   ├── Enemies/
 │   │   │   ├── Enemy.cs
+│   │   │   ├── EnemyEventEmitter.cs
 │   │   │   └── EnemySpawner.cs
+│   │   ├── Systems/
+│   │   │   ├── GameManager.cs
+│   │   │   └── VisibilityChecker.cs
+│   │   ├── UI/
+│   │   │   ├── BSODOverlay.cs
+│   │   │   ├── BlinkCursor.cs
+│   │   │   └── HUDController.cs
 │   │   ├── Player/
 │   │   │   ├── PlayerController.cs
 │   │   │   ├── PlayerSpawnPoint.cs
@@ -135,7 +143,13 @@ el projecto/
 | `Scripts/Combat/Health.cs` | Reusable health and damage handling |
 | `Scripts/Combat/TargetDummy.cs` | Simple damageable test target |
 | `Scripts/Enemies/Enemy.cs` | Enemy AI, damage handling, and animation triggers |
-| `Scripts/Enemies/EnemySpawner.cs` | Spawns one enemy on a timer within arena bounds |
+| `Scripts/Enemies/EnemySpawner.cs` | Kills-based scaling spawner with hidden spawn checks and spawn events |
+| `Scripts/Enemies/EnemyEventEmitter.cs` | Global enemy death event bridge for UI/audio systems |
+| `Scripts/Systems/GameManager.cs` | Game state, pause handling, and kill tracking |
+| `Scripts/Systems/VisibilityChecker.cs` | Shared frustum+occlusion visibility utility (Main Camera) |
+| `Scripts/UI/HUDController.cs` | HUD wiring for health/ammo/alive/kills |
+| `Scripts/UI/BSODOverlay.cs` | BSOD-style overlay shown on GameOver |
+| `Scripts/UI/BlinkCursor.cs` | Blinking rectangle cursor for retro UI prompts |
 | `Scripts/Weapons/WeaponController.cs` | Input-driven weapon handling and equip logic |
 | `Scripts/Weapons/RangedWeapon.cs` | Hitscan ranged weapon behavior |
 | `Scripts/Weapons/MeleeWeapon.cs` | Melee weapon placeholder |
@@ -149,4 +163,4 @@ el projecto/
 
 ---
 
-*Last updated: 2026-01-21*
+*Last updated: 2026-01-27*

@@ -77,9 +77,10 @@ GameObject:
   - component: {fileID: 6873362436437638190}
   - component: {fileID: 5452292582594802521}
   - component: {fileID: -4462286143036780014}
+  - component: {fileID: 8812345678901234568}
   - component: {fileID: -7650890955804294580}
   m_Layer: 7
-  m_Name: enemy 1
+  m_Name: dousman
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -184,13 +185,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66b30761517d847b28302f3c8fed6e10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  _maxHealth: 100
+  _maxHealth: 350
   _invincibilityDuration: 0
-  _meleeDamage: 10
-  _aggroRange: 50
-  _attackRange: 1.6
+  _meleeDamage: 30
+  _aggroRange: 500
+  _attackRange: 2
   _repathInterval: 0.25
-  _attackCooldown: 1
+  _attackCooldown: 2
   _attackDamageDelay: 0.4
   _attackFaceDuration: 0.08
   _attackRecoverTime: 0.2
@@ -201,7 +202,7 @@ MonoBehaviour:
   _deathSinkDelay: 10
   _deathSinkDuration: 1.5
   _deathSinkDistance: 2
-  _hitStunDuration: 1
+  _hitStunDuration: 2
   _debugDamage: 1
   _animator: {fileID: 3570595605519614180}
   _isMovingParam: IsMoving
@@ -212,6 +213,18 @@ MonoBehaviour:
   _attackFallbackTrigger: Attack
   _hitTrigger: Hit
   _dieTrigger: Die
+--- !u!114 &8812345678901234568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7793111579253063716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d9efa3d4dd24d96a00f3fd7ac0331e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyEventEmitter
 --- !u!136 &-7650890955804294580
 CapsuleCollider:
   m_ObjectHideFlags: 0

@@ -100,6 +100,10 @@ CONTEXT: [What you were doing]
 - Phase 2 combat decisions: hitscan full-auto (0.3s), 10m effective range, cosmetic camera kick, movement-based accuracy penalty, Enemy-only hits.
 - Phase 2 scope: infinite ammo/no reload for now, use `InputSystem_Actions.inputactions`, primary scene is `Assets/Scenes/boomer.unity`, add a TargetDummy for testing.
 - Phase 2 progress: weapon framework + input plumbing (Chunk 2A); hitscan firing loop + rate/range (Chunk 2B); movement spread + camera kick (Chunk 2C); damage + TargetDummy test (Chunk 2D).
+- Phase 4 replaces waves with a kills-scaled spawner (hidden spawn checks, 70/30 enemy mix) in `Assets/Scenes/boomer.unity`, powered by a shared `VisibilityChecker` on the Main Camera.
+- Phase 4.5 pre-production bridges: optional spawner debug gizmos, UI hooks for alive/kills, and pause-aware spawner prep for Phase 6.
+- Phase 5/6 wiring now lives in `HUDController` and `GameManager` (health/ammo/alive/kills + pause/game-over flow).
+- BSOD-style GameOver overlay is handled by `BSODOverlay` on the boomer Canvas.
 
 ---
 
